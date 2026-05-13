@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Tugas - Indra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #F4F7FE; }
+    </style>
+</head>
+<body class="font-sans text-slate-700">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar (Sama dengan Dashboard) -->
+        <aside class="w-20 bg-white flex flex-col items-center py-6 border-r border-gray-100 flex-shrink-0">
+            <div class="mb-10"><i class="fas fa-bolt text-3xl text-violet-600"></i></div>
+            <nav class="flex flex-col space-y-8">
+                <a href="index.html" class="p-3 text-gray-400 hover:text-violet-500 transition"><i class="fas fa-th-large text-xl"></i></a>
+                <a href="kalender.html" class="p-3 bg-violet-100 text-violet-600 rounded-xl"><i class="fas fa-calendar-alt text-xl"></i></a>
+                <a href="#" class="p-3 text-gray-400 hover:text-violet-500 transition"><i class="fas fa-file-alt text-xl"></i></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-10">
+            <header class="mb-8 flex justify-between items-center">
+                <h1 class="text-3xl font-bold text-slate-800">Kalender Mei 2026</h1>
+                <div class="flex space-x-2">
+                    <button class="bg-white p-2 rounded-lg shadow-sm hover:bg-gray-50 border border-gray-100"><i class="fas fa-chevron-left"></i></button>
+                    <button class="bg-white p-2 rounded-lg shadow-sm hover:bg-gray-50 border border-gray-100"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </header>
+
+            <!-- Grid Kalender -->
+            <div class="bg-white rounded-3xl shadow-sm p-8">
+                <!-- Nama Hari -->
+                <div class="grid grid-cols-7 gap-4 text-center font-bold text-gray-400 mb-6 uppercase tracking-widest text-xs">
+                    <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+                </div>
+
+                <!-- Tanggal (Diisi secara otomatis oleh JS) -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-4">
+                    <!-- Placeholder untuk tanggal -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function generateCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            let dates = "";
+
+            // Simulasi 31 hari di bulan Mei
+            for (let i = 1; i <= 31; i++) {
+                // Beri warna berbeda jika hari ini (misal tgl 13 Mei 2026 sesuai tanggal sekarang)
+                const isToday = i === 13 ? 'bg-violet-600 text-white shadow-lg shadow-violet-200' : 'bg-gray-50 text-slate-700 hover:bg-violet-50';
+                
+                dates += `
+                    <div class="h-32 ${isToday} rounded-2xl p-4 transition duration-300 cursor-pointer flex flex-col justify-between group">
+                        <span class="font-bold text-lg">${i}</span>
+                        ${i === 15 ? '<div class="bg-amber-400 h-2 w-2 rounded-full"></div>' : ''} 
+                    </div>
+                `;
+            }
+            grid.innerHTML = dates;
+        }
+
+        window.onload = generateCalendar;
+    </script>
+</body>
+</html>

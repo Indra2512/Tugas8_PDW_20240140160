@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penjadwalan Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 font-sans">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar -->
+        <aside class="w-64 bg-indigo-900 text-white hidden md:flex flex-col">
+            <div class="p-6 text-2xl font-bold border-b border-indigo-800">
+                <i class="fas fa-calendar-alt mr-2"></i> Schdlr.
+            </div>
+            <nav class="flex-grow p-4 space-y-2">
+                <a href="#" class="block py-2.5 px-4 rounded bg-indigo-800 transition duration-200 hover:bg-indigo-700">
+                    <i class="fas fa-home mr-2 text-sm"></i> Dashboard
+                </a>
+                <a href="kalender.html" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-800">
+                    <i class="fas fa-calendar-day mr-2 text-sm"></i> Kalender
+                </a>
+                <a href="tugas.html" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-800">
+                    <i class="fas fa-tasks mr-2 text-sm"></i> Tugas
+                </a>
+                <a href="#" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-indigo-800">
+                    <i class="fas fa-cog mr-2 text-sm"></i> Pengaturan
+                </a>
+            </nav>
+            <div class="p-4 border-t border-indigo-800 text-sm opacity-70 text-center">
+                &copy; 2026 Schdlr App
+            </div>
+        </aside>
+
+        <!-- ini konten utama -->
+        <main class="flex-1 overflow-y-auto">
+
+            <!-- Header/Navbar -->
+            <header class="bg-white shadow-sm px-8 py-4 flex justify-between items-center">
+                <h1 class="text-xl font-semibold text-gray-800">Dashboard Jadwal</h1>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+                        <i class="fas fa-plus mr-1"></i> Tambah Jadwal
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- Stats Summary -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                        <p class="text-gray-500 text-sm uppercase font-bold">Total Agenda</p>
+                        <p class="text-2xl font-bold">12</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-yellow-500">
+                        <p class="text-gray-500 text-sm uppercase font-bold">Hari Ini</p>
+                        <p class="text-2xl font-bold">3</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                        <p class="text-gray-500 text-sm uppercase font-bold">Selesai</p>
+                        <p class="text-2xl font-bold">8</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <!-- Calendar -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-bold text-gray-800">Mei 2026</h2>
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded"><i
+                                        class="fas fa-chevron-left"></i></button>
+                                <button class="p-2 hover:bg-gray-100 rounded"><i
+                                        class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center text-gray-500 text-sm mb-4">
+                            <div>Sen</div>
+                            <div>Sel</div>
+                            <div>Rab</div>
+                            <div>Kam</div>
+                            <div>Jum</div>
+                            <div>Sab</div>
+                            <div>Min</div>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2">
+
+                            <div
+                                class="h-24 border border-gray-100 rounded p-1 hover:bg-indigo-50 transition cursor-pointer">
+                                <span class="text-xs">1</span>
+                            </div>
+                            <div
+                                class="h-24 border border-gray-100 rounded p-1 hover:bg-indigo-50 transition cursor-pointer bg-indigo-50">
+                                <span class="text-xs font-bold text-indigo-600">2</span>
+                                <div class="mt-1 p-1 bg-indigo-600 text-[10px] text-white rounded">Rapat Proyek</div>
+                            </div>
+
+                            <script>
+                                for (let i = 3; i <= 31; i++) {
+                                    document.write(`<div class="h-24 border border-gray-100 rounded p-1 hover:bg-indigo-50 transition cursor-pointer"><span class="text-xs">${i}</span></div>`);
+                                }
+                            </script>
+                        </div>
+                    </div>
+
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <h2 class="text-lg font-bold text-gray-800 mb-6">Mendatang</h2>
+
+                        <div id="daftar-jadwal" class="space-y-4">
+                        </div>
+                        <button onclick="tambahJadwalBaru()"
+                            class="w-full mt-6 py-2 border-2 border-dashed border-gray-300 text-gray-500 rounded-lg hover:border-indigo-400 hover:text-indigo-500 transition">
+                            + Tambah Jadwal Baru
+                        </button>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800">Review Code</p>
+                        <p class="text-xs text-gray-500 italic">09:00 - 10:30</p>
+                    </div>
+                </div>
+                <div class="flex items-start p-3 hover:bg-gray-50 rounded-lg border border-gray-100">
+                    <div class="bg-orange-100 text-orange-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800">Kuliah Kriptografi</p>
+                        <p class="text-xs text-gray-500 italic">13:00 - 15:00</p>
+                    </div>
+                </div>
+                <div class="flex items-start p-3 hover:bg-gray-50 rounded-lg border border-gray-100">
+                    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-800">Olahraga Sore</p>
+                        <p class="text-xs text-gray-500 italic">16:30 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <button
+                class="w-full mt-6 py-2 border-2 border-dashed border-gray-300 text-gray-500 rounded-lg hover:border-indigo-400 hover:text-indigo-500 transition">
+                Lihat Semua
+            </button>
+    </div>
+
+    </div>
+    </div>
+    </main>
+    </div>
+
+    <script src="Interaktif.js"></script>
+
+</body>
+
+</html>
